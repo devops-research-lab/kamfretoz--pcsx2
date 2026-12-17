@@ -11,7 +11,7 @@ jobs:
       if: inputs.configuration == 'CMake'
       run: choco uninstall llvm
     - name: Checkout Repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
     - name: Fetch Tags
       if: ${{ inputs.fetchTags }}
       run: git fetch --tags --no-recurse-submodules
@@ -35,7 +35,7 @@ jobs:
       run: ./.github/workflows/scripts/common/name-artifacts.sh
     - name: Setup msbuild
       if: inputs.configuration != 'CMake'
-      uses: microsoft/setup-msbuild@v2
+      uses: microsoft/setup-msbuild@v3
     - name: Download patches
       shell: cmd
       run: 'cd bin/resources
@@ -45,7 +45,7 @@ jobs:
         '
     - name: Cache Dependencies
       id: cache-deps
-      uses: actions/cache@v4
+      uses: actions/cache@v6
       with:
         path: deps
         key: ${{ inputs.os }} ${{ inputs.platform }} deps ${{ hashFiles('.github/workflows/scripts/windows/build-dependencies.bat', '.github/workflows/scripts/common/*.patch') }}
@@ -77,7 +77,7 @@ jobs:
 
         '
     - name: Upload artifact
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: ${{ steps.artifact-metadata.outputs.artifact-name }}
         path: './bin
@@ -98,7 +98,7 @@ jobs:
 
           '
     - name: Upload artifact - with symbols
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: ${{ steps.artifact-metadata.outputs.artifact-name }}-symbols
         path: ./bin/**/*.pdb

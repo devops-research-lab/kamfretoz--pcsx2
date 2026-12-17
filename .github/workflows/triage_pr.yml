@@ -4,7 +4,7 @@ jobs:
     if: github.repository == 'PCSX2/pcsx2'
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/labeler@v5
+    - uses: actions/labeler@v7
       with:
         repo-token: ${{ secrets.GITHUB_TOKEN }}
     - uses: xTVaser/first-interaction@v1.2.4
